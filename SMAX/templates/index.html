@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Logout Notification -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            {% if category == 'logout_success' %}
+            <div class="logout-notification">
+                <div class="notification-content">
+                    <span class="notification-message">{{ message }}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.style.display='none'"></button>
+                </div>
+            </div>
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Auto-hide after 5 seconds
+                    setTimeout(function() {
+                        const notification = document.querySelector('.logout-notification');
+                        if (notification) {
+                            notification.style.display = 'none';
+                        }
+                    }, 5000);
+                });
+            </script>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+
+<section class="templates-grid">
+    <h2>AVAILABLE TEMPLATES</h2>
+    <div class="templates-container" id="templatesContainer">
+        {% for template in templates %}
+        <div class="template-card" data-template-name="{{ template['tempName']|lower }}">
+            <h3>{{ template['tempName'] }}</h3>
+            <p class="price">RM{{ "%.2f"|format(template['tempPrice']) }}</p>
+            <a href="{{ url_for('template_detail', tempID=template['tempID']) }}" class="view-btn">Click here</a>
+        </div>
+        {% else %}
+        <p class="no-templates-message">No templates found.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+
+<section class="services-section">
+    <div class="services-content">
+        <div class="services-header">
+            <h2>HRD Corp Claimable Training Programs</h2>
+            <p class="services-subtitle">We are committed to helping Malaysian businesses upskill their employees effectively. We also offer courses that are claimable through HRD Corp's In-House Scheme.</p>
+        </div>
+
+        <div class="scheme-info">
+            <div class="scheme-card">
+                <h3>What is the In-House Scheme?</h3>
+                <p class="scheme-description">It allows your company to organize training for your employees using your HRD Corp levy funds.</p>
+            </div>
+
+            <div class="claim-process">
+                <h4>How to make your claim:</h4>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Register with us</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Submit your grant application</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Complete the training</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-text">Claim your costs at HRD Corp</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Grid with Header -->
+        <div class="services-list-section">
+            <h3 class="services-list-header">Training services that we provided:</h3>
+            <div class="services-grid">
+                {% for service in services %}
+                <div class="service-item">{{ service['serviceName'] }}</div>
+                {% endfor %}
+            </div>
+        </div>
+                
+        <!-- CTA Section (unchanged) -->
+        <div class="cta-section">
+            <p class="cta-text">READY TO BEGIN? REGISTER NOW!</p>
+            <a href="{{ url_for('registration') }}" class="cta-button">START NOW</a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <div class="contact-container">
+        <h2>Contact Us</h2>
+        <p class="contact-subtitle">We're here to help you transform your skills. Reach out to us!</p>
+        
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <img src="{{ url_for('static', filename='images/social/company.png') }}" class="social-img">
+                    </div>
+                    <div class="contact-details">
+                        <h3>Company Information</h3>
+                        <p class="company-name">SMAX Training Centre Sdn Bhd</p>
+                        <p class="company-subtitle">SMAX SOLUTION 202303192478 (AS0467111-K)</p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <img src="{{ url_for('static', filename='images/social/location.png') }}" class="social-img">
+                    </div>
+                    <div class="contact-details">
+                        <h3>Address</h3>
+                        <p>No 19, Jalan Dewani 4,</p>
+                        <p>Kawasan Perindustrian Dewani,</p>
+                        <p>Johor Bahru 81100, Johor</p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon" >
+                        <img src="{{ url_for('static', filename='images/social/phone.png') }}" class="social-img">
+                    </div>
+                    <div class="contact-details">
+                        <h3>Contact Details</h3>
+                        <p><strong>Phone/WhatsApp:</strong> (+60) 18-766 7331</p>
+                        <p><strong>Email:</strong> smaxsolutionjb@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-actions">
+                <div class="action-buttons">
+                    <a href="https://wa.me/60187667331" class="action-btn whatsapp-btn">
+                        <img src="{{ url_for('static', filename='images/social/whatsapp.png') }}" alt="Whatsapp" class="social-img">
+                        <span class="btn-icon"></span>
+                        <span class="btn-text">Chat on WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#search/smaxsolutionjb%40gmail.com?compose=GTvVlcSKkHXzdtrxmHhdHQXwQLCjQbsWfCmVhTPhzcktLxnCbdTNlKgNJbGBgVbfcqWJDkXHCpTst" class="action-btn email-btn">
+                        <img src="{{ url_for('static', filename='images/social/gmail.png') }}" alt="Gmail" class="social-img">
+                        <span class="btn-icon"></span>
+                        <span class="btn-text">Send us an Email</span>
+                    </a>
+                </div>
+                
+                <div class="business-hours">
+                    <h3>Business Hours</h3>
+                    <div class="hours-list">
+                        <div class="hour-item">
+                            <span>Monday - Friday</span>
+                            <span>9 :00 AM - 5:30 PM</span>
+                        </div>
+                        <div class="hour-item">
+                            <span>Saturday - Sunday</span>
+                            <span>Closed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+       <!-- Social Media Section -->
+<div class="social-media-section">
+    <h3>Follow Our Journey</h3>
+    <p>Stay updated with our latest training programs and success stories!</p>
+    
+    <div class="social-icons">
+        <a href="https://www.threads.com/@smax_solution" class="social-icon threads" target="_blank">
+            <img src="{{ url_for('static', filename='images/social/threads.png') }}" alt="Threads" class="social-img">
+            <span class="social-name">Threads</span>
+        </a>
+        
+        <a href="https://www.instagram.com/smax_solution" class="social-icon instagram" target="_blank">
+            <img src="{{ url_for('static', filename='images/social/instagram.png') }}" alt="Instagram" class="social-img" class="gold-text">
+            <span class="social-name">Instagram</span>
+        </a>
+        
+        <a href="https://www.tiktok.com/@smax.solution" class="social-icon tiktok" target="_blank">
+            <img src="{{ url_for('static', filename='images/social/tiktok.png') }}" alt="TikTok" class="social-img">
+            <span class="social-name">TikTok</span>
+        </a>
+        
+    </div>
+</div>
+
+<!-- Ultra Safe Search Using CSS Classes -->
+<style>
+.template-hidden {
+    display: none !important;
+}
+.template-visible {
+    display: flex !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.querySelector('input[type="text"]');
+    const searchButton = document.querySelector('.search-bar button');
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', ultraSafeSearch);
+    }
+    
+    if (searchButton) {
+        searchButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            ultraSafeSearch();
+        });
+    }
+});
+
+function ultraSafeSearch() {
+    const searchInput = document.querySelector('input[type="text"]');
+    const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
+    const templates = document.querySelectorAll('.template-card');
+    
+    templates.forEach(template => {
+        const name = template.getAttribute('data-template-name');
+        if (searchTerm === '' || name.startsWith(searchTerm)) {
+            template.classList.remove('template-hidden');
+            template.classList.add('template-visible');
+        } else {
+            template.classList.remove('template-visible');
+            template.classList.add('template-hidden');
+        }
+    });
+    
+    handleNoResults(searchTerm);
+}
+
+function handleNoResults(searchTerm) {
+    const container = document.getElementById('templatesContainer');
+    const existingMessage = container.querySelector('.no-results-message');
+    const hasVisibleTemplates = document.querySelectorAll('.template-card:not(.template-hidden)').length > 0;
+    
+    if (!hasVisibleTemplates && searchTerm !== '') {
+        if (!existingMessage) {
+            const message = document.createElement('p');
+            message.className = 'no-results-message';
+            message.textContent = `No templates found matching "${searchTerm}"`;
+            message.style.textAlign = 'center';
+            message.style.color = '#666';
+            message.style.padding = '0.5rem 1rem;';
+            container.appendChild(message);
+        }
+    } else if (existingMessage) {
+        existingMessage.remove();
+    }
+}
+
+
+</script>
+{% endblock %}

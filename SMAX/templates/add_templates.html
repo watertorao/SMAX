@@ -1,0 +1,177 @@
+<!-- templates/add_templates.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMAX Training Centre - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    {% block header %}
+    <header>
+        <div class="container">
+            <h1>SMAX <span class="gold-text">Training Centre</span></h1>
+            <div class="user-actions">
+                <a href="{{ url_for('logout') }}" class="logout-btn">LOG OUT</a>
+            </div>
+        </div>
+    </header>
+    {% endblock %}
+
+    <!-- Simple Notification Bar -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                        <div class="simple-notification notification-{{ category }}">
+                            {{ message }}
+                        </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Debug: Check what messages exist -->
+        <div style="display: none;">
+            Messages: {{ get_flashed_messages(with_categories=true) }}
+            Session: {{ session }}
+        </div>
+
+        <!-- Navigation -->
+        <div class="dashboard-nav">
+            <a href="/admin/add-templates" class="nav-btn active">TEMPLATES</a>
+            <a href="/admin/add-services" class="nav-btn">SERVICES</a>
+            <a href="/admin/view-customer-templates" class="nav-btn">CUSTOMERS</a>
+            <a href="/admin/trainee-list" class="nav-btn">TRAINEES</a>
+
+             <!-- Three-dot menu button -->
+            <div class="nav-menu-container">
+                <button class="nav-menu-btn" onclick="toggleMenu()">⋮</button>
+                <div class="nav-menu-dropdown" id="navMenuDropdown">
+                    <a href="/admin/modify-templates" class="nav-menu-item">Edit Templates</a>
+                    <a href="{{ url_for('admin_settings') }}" class="nav-menu-item">Change password</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for message in messages %}
+                            <div class="flash-message">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Add Template Form -->
+            <div class="content-section">
+                <h2>Add Templates</h2>
+                <form method="POST" action="/admin/add-templates">
+                    <div class="form-group">
+                        <label>Template ID</label>
+                        <input type="number" name="template_id" placeholder="e.g. 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Template Name</label>
+                        <input type="text" name="template_name" placeholder="Enter template name..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Template Price</label>
+                        <input type="number" step="0.01" name="template_price" placeholder="e.g. 100.00" min="0.01" required>
+                    </div>
+                    <button type="submit" class="add-service-btn">ADD TEMPLATE</button>
+                </form>
+            </div>
+
+            <!-- Divider -->
+            <div class="divider"></div>
+
+            <!-- Existing Templates -->
+            <div class="content-section">
+                <h2>Existing Templates</h2>
+                <div class="services-list">
+                    {% for template in all_templates %}
+                    <div class="service-item">
+                        <span>{{ template['tempID'] }}: {{ template['tempName'] }} - RM{{ "%.2f"|format(template['tempPrice']) }}</span>
+                    </div>
+                    {% else %}
+                    <p style="text-align: center; color: #666; font-style: italic; padding: 20px; font-size: 16px;">
+                        No templates found. Add your first template above.
+                    </p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+// Set active navigation button based on current page
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPath = window.location.pathname;
+    const navButtons = document.querySelectorAll('.nav-btn');
+    
+    // Remove active class from all buttons
+    navButtons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Add active class to current page button
+    navButtons.forEach(btn => {
+        if (btn.getAttribute('href') === currentPath) {
+            btn.classList.add('active');
+        }
+    });
+});
+
+function toggleMenu() {
+    const dropdown = document.getElementById('navMenuDropdown');
+    dropdown.classList.toggle('show');
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+    const dropdown = document.getElementById('navMenuDropdown');
+    const menuBtn = document.querySelector('.nav-menu-btn');
+    
+    if (!menuBtn.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.remove('show');
+    }
+});
+
+// Auto-hide notification after 5 seconds
+    document.addEventListener('DOMContentLoaded', function() {
+        const notification = document.querySelector('.simple-notification');
+        if (notification) {
+            setTimeout(function() {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+    });
+
+    // Set active navigation button based on current page
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPath = window.location.pathname;
+    const navButtons = document.querySelectorAll('.nav-btn');
+    
+    // Remove active class from all buttons
+    navButtons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Add active class to current page button
+    navButtons.forEach(btn => {
+        const btnPath = btn.getAttribute('href');
+        // Check if current path matches exactly OR if we're on add-templates and this is the templates button
+        if (btnPath === currentPath || 
+            (currentPath === '/admin/add-templates' && btnPath === '/admin/add-templates')) {
+            btn.classList.add('active');
+        }
+    });
+});
+</script>

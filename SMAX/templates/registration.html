@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block header %}
+<header>
+    <div class="container">
+        <a href="{{ url_for('index') }}" class="back-btn"><b> < back</b></a>
+        <div class="container1">
+            <h1>SMAX <span class="gold-text">Training Centre</span></h1>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block search_bar %}{% endblock %}
+
+{% block content %}
+<section class="registration-form">
+    <div class="form-container">
+        <h2>Registration Form</h2>
+        
+        <!-- Simple Notification Bar -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="simple-notification notification-{{ category }}">
+                        {{ message }}
+                        <button type="button" class="notification-close" onclick="this.parentElement.style.display='none'"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <form action="{{ url_for('process_registration') }}" method="POST" onsubmit="return validatePhoneNumber()">
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" placeholder="*personal email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone No:</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{11}" inputmode="numeric" maxlength= "11" required>
+                <div id="phone-error" class="error-message" style="display: none;"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="services">Services:</label>
+                <select id="services" name="services" required>
+                    <option value="" disabled selected>Select a service</option>
+                    {% for service in services %}
+                        <option value="{{ service.serviceName }}">{{ service.serviceName }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="company">Company Name:</label>
+                <input type="text" id="company" name="company" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Select Your Training Preference:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="trainingPreference" value="Train at our office" required>
+                        Train at our office
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="trainingPreference" value="On-site training" required>
+                        On-site training (at your company)
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">SUBMIT</button>
+        </form>
+    </div>
+</section>
+
+<script>
+function validatePhoneNumber() {
+    const phoneInput = document.getElementById('phone');
+    const phoneError = document.getElementById('phone-error');
+    const phoneValue = phoneInput.value.trim();
+    
+    // Check if phone number contains only digits
+    if (!/^\d+$/.test(phoneValue)) {
+        phoneError.textContent = 'Please enter numbers only for phone number';
+        phoneError.style.display = 'block';
+        phoneInput.focus();
+        return false;
+    }
+    
+    // Optional: Check minimum length
+    if (phoneValue.length < 10) {
+        phoneError.textContent = 'Phone number should be at least 10 digits';
+        phoneError.style.display = 'block';
+        phoneInput.focus();
+        return false;
+    }
+    
+    phoneError.style.display = 'none';
+    return true;
+}
+
+// Real-time validation as user types
+document.getElementById('phone').addEventListener('input', function() {
+    const phoneError = document.getElementById('phone-error');
+    const phoneValue = this.value.trim();
+    
+    if (!/^\d*$/.test(phoneValue)) {
+        phoneError.textContent = 'Only numbers are allowed';
+        phoneError.style.display = 'block';
+    } else {
+        phoneError.style.display = 'none';
+    }
+});
+</script>
+
+{% endblock %}

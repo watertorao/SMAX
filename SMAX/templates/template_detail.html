@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block header %}
+<header>
+    <div class="container">
+        <a href="{{ url_for('index') }}" class="back-btn"><b> < back</b></a>
+        <div class="container1">
+            <h1>SMAX <span class="gold-text">Training Centre</span></h1>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block search_bar %}{% endblock %}
+
+{% block content %}
+<section class="template-detail">
+    <div class="template-header">
+        <h2>{{ template['tempName'] }} TEMPLATE</h2>
+    </div>
+    
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+                {% for message in messages %}
+                    <div class="simple-notification notification-{{ category }}">{{ message }}
+                        <button type="button" class="notification-close" onclick="this.parentElement.style.display='none'"></button>
+                    </div>
+                {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <div class="template-form-container">
+        <form class="template-form" action="{{ url_for('process_payment', tempID=template['tempID']) }}" method="POST" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" placeholder="*personal email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone No:</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{11}" inputmode="numeric" maxlength= "11" required>
+                <div id="phone-error" class="error-message" style="display: none;"></div>
+            </div>
+            
+            <div class="payment-section">
+                <div class="price-display">
+                    <span class="price-label">Total Amount:</span>
+                    <span class="price-value">RM{{ "%.2f"|format(template['tempPrice']) }}</span>
+                </div>
+                
+                <button type="submit" class="payment-btn" >PROCEED TO PAYMENT</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+function validatePhoneNumber() {
+    const phoneInput = document.getElementById('phone');
+    const phoneError = document.getElementById('phone-error');
+    const phoneValue = phoneInput.value.trim();
+    
+    // Check if phone number contains only digits
+    if (!/^\d+$/.test(phoneValue)) {
+        phoneError.textContent = 'Please enter numbers only for phone number';
+        phoneError.style.display = 'block';
+        phoneInput.focus();
+        return false;
+    }
+    
+    // Optional: Check minimum length
+    if (phoneValue.length < 10) {
+        phoneError.textContent = 'Phone number should be at least 10 digits';
+        phoneError.style.display = 'block';
+        phoneInput.focus();
+        return false;
+    }
+    
+    phoneError.style.display = 'none';
+    return true;
+}
+
+// Real-time validation as user types
+document.getElementById('phone').addEventListener('input', function() {
+    const phoneError = document.getElementById('phone-error');
+    const phoneValue = this.value.trim();
+    
+    if (!/^\d*$/.test(phoneValue)) {
+        phoneError.textContent = 'Only numbers are allowed';
+        phoneError.style.display = 'block';
+    } else {
+        phoneError.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}

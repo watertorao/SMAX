@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMAX Training Centre</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% block header %}
+    <header>
+        <div class="container">
+            <h1>SMAX <span class="gold-text">Training Centre</span></h1>
+            <div class="user-actions">
+                <a href="{{ url_for('login_page') }}" class="login-btn">LOG IN</a>
+            </div>
+        </div>
+
+        <!-- Add this in your head section or before the closing body tag -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+            const emailBtn = document.querySelector('.email-btn');
+            if (emailBtn) {
+                emailBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'https://mail.google.com/mail/u/0/?tab=rm&ogbl#search/smaxsolutionjb%40gmail.com?compose=GTvVlcSKkHXzdtrxmHhdHQXwQLCjQbsWfCmVhTPhzcktLxnCbdTNlKgNJbGBgVbfcqWJDkXHCpTst';
+                });
+            }
+            });
+        </script>
+    </header>
+    {% endblock %}
+
+    {% block search_bar %}
+    <div class="search-bar">
+        <div class="container">
+            <form action="{{ url_for('search') }}" method="get">
+                <input type="text" name="q" placeholder="Search..." value="{{ search_query if search_query }}">
+                <button type="submit">SEARCH</button>
+            </form>
+        </div>
+    </div>
+    {% endblock %}
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 SMAX Training Centre. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
